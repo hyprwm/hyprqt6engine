@@ -6,8 +6,10 @@
 
 CHyprProxyStyle::CHyprProxyStyle() {
     CHyprStyle::registerStyleInstance(this);
-    g_pConfigManager = makeUnique<CConfigManager>();
-    g_pConfigManager->init();
+    if (!g_pConfigManager) {
+        g_pConfigManager = makeUnique<CConfigManager>();
+        g_pConfigManager->init();
+    }
 
     static auto PSTYLE = g_pConfigManager->getValue<Hyprlang::STRING>("theme:style");
     if (!std::string_view{*PSTYLE}.empty())
