@@ -74,8 +74,10 @@
 //QT_QPA_PLATFORMTHEME=hyprqt6engine
 
 CHyprPlatformTheme::CHyprPlatformTheme() : m_fixedFont(*QGenericUnixTheme::font(QPlatformTheme::FixedFont)), m_font(*QGenericUnixTheme::font(QPlatformTheme::SystemFont)) {
-    g_pConfigManager = makeUnique<CConfigManager>();
-    g_pConfigManager->init();
+    if (!g_pConfigManager) {
+        g_pConfigManager = makeUnique<CConfigManager>();
+        g_pConfigManager->init();
+    }
 
     static auto PCOLORSCHEME = g_pConfigManager->getValue<Hyprlang::STRING>("theme:color_scheme");
 
